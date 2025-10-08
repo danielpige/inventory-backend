@@ -1,4 +1,3 @@
-// src/setup-app.ts
 import { INestApplication } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Logger } from 'nestjs-pino';
