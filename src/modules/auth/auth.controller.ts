@@ -29,7 +29,7 @@ export class AuthController {
   }
 
   @UseGuards(AuthGuard('jwt'), RolesGuard)
-  @Roles(Role.ADMIN, Role.OPERATOR)
+  @Roles(Role.ADMIN, Role.OPERATOR, Role.VIEWER)
   @Get('profile')
   getProfile(@Request() req) {
     return req.user;

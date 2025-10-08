@@ -1,6 +1,6 @@
 // src/modules/auth/repository/user.repository.ts
 import { Injectable } from '@nestjs/common';
-import { BaseRepository } from 'src/shared/repository/base.repository';
+import { BaseRepository } from 'src/common/repository/base.repository';
 import { User } from './entities/user.entity';
 import { AppDataSource } from 'src/database/data-source';
 

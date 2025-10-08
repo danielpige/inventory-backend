@@ -32,36 +32,35 @@ export class ProductsController {
 
   @Post()
   @UseGuards(AuthGuard('jwt'), RolesGuard)
-  @Roles(Role.ADMIN, Role.OPERATOR)
+  @Roles(Role.ADMIN, Role.OPERATOR, Role.VIEWER)
   create(@Body() dto: CreateProductDto) {
     return this.svc.create(dto);
   }
 
   @Get()
   @UseGuards(AuthGuard('jwt'), RolesGuard)
-  @Roles(Role.ADMIN, Role.OPERATOR)
+  @Roles(Role.ADMIN, Role.OPERATOR, Role.VIEWER)
   findAll(@Query() query: QueryProductDto) {
     return this.svc.search(query);
   }
 
   @Patch(':id')
   @UseGuards(AuthGuard('jwt'), RolesGuard)
-  @Roles(Role.ADMIN, Role.OPERATOR)
+  @Roles(Role.ADMIN, Role.OPERATOR, Role.VIEWER)
   update(@Param('id') id: string, @Body() dto: UpdateProductDto) {
-    // const userId = (req.user as any)?.sub;
     return this.svc.update(id, dto);
   }
 
   @Delete(':id')
   @UseGuards(AuthGuard('jwt'), RolesGuard)
-  @Roles(Role.ADMIN, Role.OPERATOR)
+  @Roles(Role.ADMIN)
   remove(@Param('id') id: string) {
     return this.svc.remove(id);
   }
 
   // Upload CSV
   @UseGuards(AuthGuard('jwt'), RolesGuard)
-  @Roles(Role.ADMIN, Role.OPERATOR)
+  @Roles(Role.ADMIN, Role.OPERATOR, Role.VIEWER)
   @Post('import')
   @UseInterceptors(
     FileInterceptor('file', {
@@ -80,7 +79,6 @@ export class ProductsController {
   async importCsv(@UploadedFile() file: Express.Multer.File) {
     if (!file) return { imported: 0, errors: [{ error: 'No file' }] };
     const result = await this.svc.importCsv(file.path);
-    // optionally delete uploaded file
     fs.unlink(file.path, () => {});
     return result;
   }
@@ -88,7 +86,7 @@ export class ProductsController {
   // Export CSV
   @Get('export')
   @UseGuards(AuthGuard('jwt'), RolesGuard)
-  @Roles(Role.ADMIN, Role.OPERATOR)
+  @Roles(Role.ADMIN, Role.OPERATOR, Role.VIEWER)
   async exportCsv(@Res() res: Response, @Query() query: QueryProductDto) {
     // Configuramos cabeceras HTTP para descarga
     res.setHeader('Content-Type', 'text/csv');
@@ -103,7 +101,7 @@ export class ProductsController {
 
   @Get(':id')
   @UseGuards(AuthGuard('jwt'), RolesGuard)
-  @Roles(Role.ADMIN, Role.OPERATOR)
+  @Roles(Role.ADMIN, Role.OPERATOR, Role.VIEWER)
   findOne(@Param('id') id: string) {
     return this.svc.findOne(id);
   }

@@ -1,4 +1,4 @@
-import { BaseRepository } from '../../shared/repository/base.repository';
+import { BaseRepository } from '../../common/repository/base.repository';
 import { Injectable } from '@nestjs/common';
 import { AppDataSource } from 'src/database/data-source';
 import { Audit } from './entities/audit.entity';

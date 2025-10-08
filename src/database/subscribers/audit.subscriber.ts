@@ -7,7 +7,7 @@ import {
 } from 'typeorm';
 import { Audit } from '../../modules/audits/entities/audit.entity';
 import { AppDataSource } from '../data-source';
-import { requestContext } from 'src/shared/context/request-context';
+import { requestContext } from 'src/common/contexts/request-context';
 
 @EventSubscriber()
 export class AuditSubscriber implements EntitySubscriberInterface {

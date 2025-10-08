@@ -1,17 +1,17 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import * as Joi from 'joi';
-import configuration from './config/configuration';
+import configuration from './config/app.config';
 import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { AuthModule } from './modules/auth/auth.module';
 import { LoggerModule } from 'nestjs-pino';
-import { PrometheusModule } from '@willsoto/nestjs-prometheus';
 import { ProductsModule } from './modules/products/products.module';
 import { AuditsModule } from './modules/audits/audits.module';
 import { DatabaseModule } from './database/database.module';
-import { ContextInterceptor } from './shared/interceptors/context.interceptor';
+import { ContextInterceptor } from './common/interceptors/context.interceptor';
 import { RedisModule } from './redis/redis.module';
+import { MetricsModule } from './metrics/metrics.module';
 
 @Module({
   imports: [
@@ -59,10 +59,7 @@ import { RedisModule } from './redis/redis.module';
         },
       },
     }),
-    PrometheusModule.register({
-      path: '/metrics', // endpoint expuesto
-      defaultLabels: { app: 'my-nest-app' },
-    }),
+    MetricsModule,
     RedisModule,
     AuthModule,
     ProductsModule,

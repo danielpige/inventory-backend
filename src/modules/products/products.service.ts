@@ -4,7 +4,7 @@ import { ProductRepository } from './product.repository';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
 import { QueryProductDto } from './dto/query-product.dto';
-import { Page } from '../../shared/interfaces/pagination.interface';
+import { Page } from '../../common/interfaces/pagination.interface';
 import * as fs from 'fs';
 import * as csv from 'fast-csv';
 
@@ -81,6 +81,8 @@ export class ProductsService {
         const stream = fs.createReadStream(filePath);
         const parser = csv.parse({ headers: true, trim: true });
 
+        let rowNumber = 1;
+
         stream
           .pipe(parser)
           .on('error', (err) => reject(err))
@@ -96,15 +98,24 @@ export class ProductsService {
               };
               // basic validation
               if (!dto.name || !dto.category) {
-                errors.push({ row, error: 'Missing required fields' });
+                errors.push({
+                  rowNumber,
+                  row,
+                  error: 'Missing required fields',
+                });
               } else {
                 const product = this.repo.create(dto);
                 const saved = await this.repo.save(product);
                 imported.push(saved);
               }
             } catch (err) {
-              errors.push({ row, error: err.message });
+              errors.push({
+                rowNumber,
+                row,
+                error: err.message || 'Unknown error',
+              });
             } finally {
+              rowNumber++;
               parser.resume();
             }
           })
